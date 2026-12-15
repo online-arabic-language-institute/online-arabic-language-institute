@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: "Arabic Learning Blog"
+description: "Free Arabic learning articles: short stories with English translation, vocabulary, Nahw and Sarf grammar lessons, sentence analysis, quizzes and reading exercises."
+permalink: /blog/
+---
+<section class="page-hero"><div class="container">
+  <p class="hero-arabic" lang="ar" dir="rtl">مُدَوَّنَةُ تَعَلُّمِ الْعَرَبِيَّةِ</p>
+  <h1>Arabic Learning Blog</h1>
+  <p class="lead">Short stories, vocabulary with English meanings, grammar lessons, sentence analysis, quizzes and reading exercises — free for every learner.</p>
+</div></section>
+<section class="section"><div class="container">
+  <div class="filter-row" role="group" aria-label="Filter articles by category">
+    <button class="filter-btn active" data-filter="All">All</button>
+    {% set categories = ["Arabic Short Stories","Vocabulary","Grammar Lessons","Nahw and Sarf","Sentence Analysis","Quizzes","Reading Exercises","Practical Conversations"] %}
+    {% for cat in categories %}<button class="filter-btn" data-filter="{{ cat }}">{{ cat }}</button>{% endfor %}
+  </div>
+  <div class="card-grid">
+    {% for post in collections.posts %}
+      {% include "post-card.njk" %}
+    {% endfor %}
+  </div>
+</div></section>
+{% include "cta.njk" %}

@@ -1,0 +1,52 @@
+# Optional alternative CMS: Pages CMS (https://app.pagescms.org)
+# Sign in with GitHub, choose this repository, and edit content.
+# Decap CMS at /admin/ is the main dashboard; use whichever you prefer.
+media:
+  input: src/assets/images/uploads
+  output: /assets/images/uploads
+
+content:
+  - name: posts
+    label: Blog Posts
+    type: collection
+    path: src/blog
+    fields:
+      - { name: title, label: "Title (English)", type: string }
+      - { name: arabic_title, label: "Arabic Title", type: string }
+      - { name: date, label: Date, type: date }
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - Arabic Short Stories
+            - Vocabulary
+            - Grammar Lessons
+            - Nahw and Sarf
+            - Sentence Analysis
+            - Quizzes
+            - Reading Exercises
+            - Practical Conversations
+      - { name: excerpt, label: "Short Excerpt", type: text }
+      - { name: cover, label: "Cover Image", type: image }
+      - { name: arabic_text, label: "Arabic Text (RTL)", type: text }
+      - { name: english_translation, label: "English Translation", type: text }
+      - { name: draft, label: "Draft (hide from website)", type: boolean }
+      - { name: body, label: "Article Body", type: rich-text }
+
+  - name: settings
+    label: Site Settings
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: name, label: "Institute Name", type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: description, label: "Website Description", type: text }
+      - { name: url, label: "Website URL", type: string }
+      - { name: whatsappDisplay, label: "WhatsApp Number (display)", type: string }
+      - { name: whatsappInternational, label: "WhatsApp Number (international)", type: string }
+      - { name: email, label: "Email Address", type: string }
+      - { name: facebook, label: "Facebook Page URL", type: string }
+      - { name: instagram, label: "Instagram URL", type: string }
+      - { name: heroHeadline, label: "Hero Headline", type: string }
+      - { name: heroSubtext, label: "Hero Supporting Text", type: text }

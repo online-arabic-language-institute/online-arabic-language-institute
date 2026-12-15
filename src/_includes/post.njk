@@ -1,0 +1,66 @@
+---
+layout: base.njk
+---
+<article>
+  <section class="page-hero"><div class="container">
+    <p class="post-meta" style="color:#cfe0d4"><span class="chip">{{ category }}</span> <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time></p>
+    {% if arabic_title %}<p class="arabic-title" lang="ar" dir="rtl" style="color:var(--gold)">{{ arabic_title }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if excerpt %}<p class="lead">{{ excerpt }}</p>{% endif %}
+  </div></section>
+
+  <section class="section"><div class="container narrow">
+    {% if cover %}<img class="post-cover" src="{{ cover }}" alt="">{% endif %}
+
+    {% if arabic_text %}
+    <h2>النَّصُّ الْعَرَبِيُّ <span class="muted-note">(Arabic Text)</span></h2>
+    <div class="arabic-text" lang="ar" dir="rtl">{{ arabic_text }}</div>
+    {% endif %}
+
+    {% if english_translation %}
+    <h2 style="margin-top:2.5rem">English Translation</h2>
+    <div class="prose"><p style="white-space:pre-line">{{ english_translation }}</p></div>
+    {% endif %}
+
+    {% if vocabulary and vocabulary.length %}
+    <h2 style="margin-top:2.5rem">Vocabulary <span lang="ar" dir="rtl">الْمُفْرَدَاتُ</span></h2>
+    <table class="vocab-table">
+      <thead><tr><th>English Meaning</th><th style="text-align:right">Arabic Word</th></tr></thead>
+      <tbody>
+      {% for word in vocabulary %}
+        <tr><td>{{ word.meaning }}</td><td class="ar" lang="ar" dir="rtl">{{ word.arabic }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% if content %}
+    <div class="prose" style="margin-top:2.5rem">{{ content | safe }}</div>
+    {% endif %}
+
+    {% if quiz and quiz.length %}
+    <div class="quiz" data-quiz>
+      <h2>Test Yourself <span lang="ar" dir="rtl">اِخْتَبِرْ نَفْسَكَ</span></h2>
+      {% for q in quiz %}
+      <fieldset class="quiz-q" data-question data-correct="{{ q.correct_answer }}" style="border:0;padding:0;margin-left:0;margin-right:0">
+        <legend>{{ loop.index }}. {{ q.question }}</legend>
+        {% set qnum = loop.index %}
+        {% for option in q.options %}
+        <label><input type="radio" name="quiz-q{{ qnum }}" value="{{ option }}"> {{ option }}</label>
+        {% endfor %}
+        {% if q.explanation %}<p class="explanation">{{ q.explanation }}</p>{% endif %}
+      </fieldset>
+      {% endfor %}
+      <button class="btn btn-primary" type="button" data-quiz-check>Check Answers</button>
+      <p class="quiz-result" data-quiz-result aria-live="polite"></p>
+    </div>
+    {% endif %}
+
+    <div class="info-box" style="margin-top:3rem">
+      <strong>Want to read Arabic like this with a teacher?</strong>
+      <p style="margin:.5rem 0 0">Join private one-to-one lessons and learn at your own pace.</p>
+      <p style="margin:.9rem 0 0"><a class="btn btn-gold btn-small" href="/admission/">Apply Now</a>
+      <a class="btn btn-outline btn-small" href="/blog/">More Articles</a></p>
+    </div>
+  </div></section>
+</article>

@@ -1,0 +1,20 @@
+{
+  "aboutIntro": "Online Arabic Language Institute teaches Arabic privately through personalized one-to-one online lessons, particularly for busy professionals, working individuals, and learners who need flexible learning schedules. Our goal is to make Arabic learning simple, practical, effective, and accessible to everyone.",
+  "mission": "To help students, professionals, and Arabic language enthusiasts develop strong Arabic language skills through personalized, structured, and practical online education.",
+  "vision": "A world where anyone, anywhere, can learn Arabic with confidence — one student, one teacher, and one personalized learning journey at a time.",
+  "philosophy": "Every learner is different. We believe Arabic is learned best with individual attention: lessons shaped around your level, your goals, and your available time, with steady practice and personal guidance at every step — never a crowded group class where your questions wait.",
+  "whyChoose": [
+    "Private one-to-one lessons — the whole class is focused on you",
+    "Flexible scheduling that fits a busy professional life",
+    "A personal learning plan from basic to advanced",
+    "Structured grammar (Nahw and Sarf) with practical speaking and reading",
+    "Learn from anywhere in the world, entirely online"
+  ],
+  "steps": [
+    { "title": "Contact Us", "text": "Send us a message on WhatsApp or complete the short admission form. Tell us a little about yourself and your Arabic goals." },
+    { "title": "Discuss Your Learning Goals", "text": "We talk about your current level, what you want to achieve, and the kind of lessons that suit you best." },
+    { "title": "Choose a Convenient Schedule", "text": "Pick class times that fit your work and family life. Your schedule can be adjusted as your life changes." },
+    { "title": "Begin Your Private One-to-One Lessons", "text": "Meet your teacher online and start learning with a plan designed only for you — at your own pace." },
+    { "title": "Practice, Improve, and Progress", "text": "Practise reading, speaking, grammar and translation step by step, with personal feedback and steady progress." }
+  ]
+}

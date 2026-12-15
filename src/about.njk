@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: "About Us"
+description: "About Online Arabic Language Institute — personalized one-to-one online Arabic lessons for busy professionals and learners worldwide."
+permalink: /about/
+---
+<section class="page-hero"><div class="container">
+  <p class="hero-arabic" lang="ar" dir="rtl">مَنْ نَحْنُ</p>
+  <h1>About Our Institute</h1>
+  <p class="lead">{{ pages.aboutIntro }}</p>
+</div></section>
+
+<section class="section"><div class="container prose">
+  <h2>Our Mission</h2>
+  <p>{{ pages.mission }}</p>
+  <h2>Our Vision</h2>
+  <p>{{ pages.vision }}</p>
+  <h2>Our Teaching Philosophy</h2>
+  <p>{{ pages.philosophy }}</p>
+  <div class="info-box"><strong>One Student. One Teacher. One Personalized Learning Journey.</strong><br>
+  Our main teaching approach is private individual instruction — not crowded group classes.</div>
+  <h2>Why Choose Us</h2>
+  <ul class="tick-list">
+    {% for reason in pages.whyChoose %}<li>{{ reason }}</li>{% endfor %}
+  </ul>
+  <p><a class="btn btn-primary" href="/courses/">Explore Our Courses</a></p>
+</div></section>
+
+<section class="section alt"><div class="container">
+  <p class="eyebrow">Our Teachers</p>
+  <h2>Meet Your Teachers</h2>
+  <div class="card-grid">
+    {% for teacher in teachers.items %}
+    <article class="card">
+      {% if teacher.photo %}<img class="avatar-img" src="{{ teacher.photo }}" alt="Photo of {{ teacher.name }}">{% else %}<div class="avatar" aria-hidden="true">ع</div>{% endif %}
+      <h3>{{ teacher.name }}</h3>
+      <p><strong>Qualifications:</strong> {{ teacher.qualifications }}</p>
+      <p><strong>Experience:</strong> {{ teacher.experience }}</p>
+      <p><strong>Specialization:</strong> {{ teacher.specialization }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</div></section>
+{% include "cta.njk" %}

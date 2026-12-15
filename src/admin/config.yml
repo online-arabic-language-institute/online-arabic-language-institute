@@ -1,0 +1,192 @@
+# ============================================================
+# Decap CMS configuration — Online Arabic Language Institute
+# IMPORTANT: replace YOUR-GITHUB-USERNAME below with your real
+# GitHub username (see PUBLISHING-GUIDE.md, Step 3).
+# ============================================================
+backend:
+  name: github
+  repo: online-arabic-language-institute/online-arabic-language-institute
+  branch: main
+  # Login is handled through Netlify's OAuth provider (free).
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+# Editorial workflow = save drafts first, publish when ready.
+publish_mode: editorial_workflow
+
+media_folder: "src/assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+site_url: https://YOUR-SITE-NAME.netlify.app
+display_url: https://YOUR-SITE-NAME.netlify.app
+logo_url: https://YOUR-SITE-NAME.netlify.app/assets/images/hero-online-arabic-lesson.webp
+
+collections:
+  # ---------------- Blog posts ----------------
+  - name: "posts"
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: "src/blog"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{category}}"
+    fields:
+      - { label: "Title (English)", name: "title", widget: "string" }
+      - { label: "Arabic Title", name: "arabic_title", widget: "string", required: false, hint: "Arabic with harakat, e.g. قَطْرَةُ مَاءٍ" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - "Arabic Short Stories"
+          - "Vocabulary"
+          - "Grammar Lessons"
+          - "Nahw and Sarf"
+          - "Sentence Analysis"
+          - "Quizzes"
+          - "Reading Exercises"
+          - "Practical Conversations"
+      - { label: "Short Excerpt (English)", name: "excerpt", widget: "text" }
+      - { label: "Cover Image", name: "cover", widget: "image", required: false }
+      - label: "Arabic Text"
+        name: "arabic_text"
+        widget: "text"
+        required: false
+        hint: "Write or paste Arabic here. It is displayed right-to-left in Amiri font, and harakat are preserved exactly."
+      - label: "English Translation"
+        name: "english_translation"
+        widget: "text"
+        required: false
+      - label: "Vocabulary"
+        name: "vocabulary"
+        widget: "list"
+        required: false
+        summary: "{{fields.arabic}} — {{fields.meaning}}"
+        fields:
+          - { label: "Arabic Word (with harakat)", name: "arabic", widget: "string" }
+          - { label: "English Meaning", name: "meaning", widget: "string" }
+      - label: "Quiz Questions"
+        name: "quiz"
+        widget: "list"
+        required: false
+        summary: "{{fields.question}}"
+        fields:
+          - { label: "Question", name: "question", widget: "string" }
+          - label: "Options"
+            name: "options"
+            widget: "list"
+            field: { label: "Option", name: "option", widget: "string" }
+          - { label: "Correct Answer", name: "correct_answer", widget: "string", hint: "Type the correct option exactly as written above." }
+          - { label: "Explanation", name: "explanation", widget: "text", required: false }
+      - { label: "Draft (hide from website)", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Article Body (English notes, lesson text)", name: "body", widget: "markdown", required: false }
+
+  # ---------------- Courses ----------------
+  - name: "courses"
+    label: "Courses"
+    label_singular: "Course"
+    folder: "src/courses"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { label: "Course Title", name: "title", widget: "string" }
+      - { label: "Arabic Title", name: "arabic_title", widget: "string", required: false }
+      - { label: "Short Description", name: "description", widget: "text" }
+      - { label: "Suitable Level", name: "level", widget: "string", hint: "e.g. Beginner to Advanced" }
+      - { label: "Course Fee", name: "fee", widget: "string", default: "Contact us for fee details" }
+      - { label: "Duration", name: "duration", widget: "string", default: "Flexible — agreed with your teacher" }
+      - { label: "Display Order (1 = first)", name: "order", widget: "number", value_type: "int", default: 1 }
+      - label: "Learning Objectives"
+        name: "objectives"
+        widget: "list"
+        field: { label: "Objective", name: "objective", widget: "string" }
+      - label: "Topics Covered"
+        name: "topics"
+        widget: "list"
+        field: { label: "Topic", name: "topic", widget: "string" }
+      - { label: "Draft (hide from website)", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Extra Details", name: "body", widget: "markdown", required: false }
+
+  # ---------------- Teachers, testimonials, FAQs, settings, pages ----------------
+  - name: "content"
+    label: "Website Content"
+    files:
+      - label: "Site Settings"
+        name: "settings"
+        file: "src/_data/site.json"
+        fields:
+          - { label: "Institute Name", name: "name", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Website Description (for Google)", name: "description", widget: "text" }
+          - { label: "Website URL", name: "url", widget: "string", hint: "Your Netlify address, e.g. https://online-arabic-institute.netlify.app" }
+          - { label: "WhatsApp Number (display)", name: "whatsappDisplay", widget: "string" }
+          - { label: "WhatsApp Number (international, digits only)", name: "whatsappInternational", widget: "string", hint: "Bangladesh example: 8801402162498" }
+          - { label: "Email Address", name: "email", widget: "string", required: false }
+          - { label: "Facebook Page URL", name: "facebook", widget: "string", required: false }
+          - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+          - { label: "Hero Headline", name: "heroHeadline", widget: "string" }
+          - { label: "Hero Supporting Text", name: "heroSubtext", widget: "text" }
+
+      - label: "About & Learning System Text"
+        name: "pages"
+        file: "src/_data/pages.json"
+        fields:
+          - { label: "About Introduction", name: "aboutIntro", widget: "text" }
+          - { label: "Our Mission", name: "mission", widget: "text" }
+          - { label: "Our Vision", name: "vision", widget: "text" }
+          - { label: "Teaching Philosophy", name: "philosophy", widget: "text" }
+          - label: "Why Choose Us (list)"
+            name: "whyChoose"
+            widget: "list"
+            field: { label: "Reason", name: "reason", widget: "string" }
+          - label: "Learning System Steps"
+            name: "steps"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Step Title", name: "title", widget: "string" }
+              - { label: "Step Description", name: "text", widget: "text" }
+
+      - label: "Teachers"
+        name: "teachers"
+        file: "src/_data/teachers.json"
+        fields:
+          - label: "Teacher Profiles"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Teacher Name", name: "name", widget: "string" }
+              - { label: "Photograph", name: "photo", widget: "image", required: false }
+              - { label: "Academic Qualifications", name: "qualifications", widget: "text" }
+              - { label: "Teaching Experience", name: "experience", widget: "text" }
+              - { label: "Areas of Specialization", name: "specialization", widget: "text" }
+
+      - label: "Student Testimonials"
+        name: "testimonials"
+        file: "src/_data/testimonials.json"
+        fields:
+          - label: "Testimonials"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Student Name", name: "name", widget: "string" }
+              - { label: "Country", name: "country", widget: "string", required: false }
+              - { label: "Photograph", name: "photo", widget: "image", required: false }
+              - { label: "Student's Words", name: "quote", widget: "text" }
+
+      - label: "Frequently Asked Questions"
+        name: "faqs"
+        file: "src/_data/faqs.json"
+        fields:
+          - label: "Questions"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.q}}"
+            fields:
+              - { label: "Question", name: "q", widget: "string" }
+              - { label: "Answer", name: "a", widget: "text" }

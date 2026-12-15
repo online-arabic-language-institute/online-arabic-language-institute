@@ -1,0 +1,13 @@
+{
+  "name": "online-arabic-language-institute",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium website for Online Arabic Language Institute — private one-to-one online Arabic lessons.",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

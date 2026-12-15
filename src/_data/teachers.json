@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "name": "Teacher Name",
+      "photo": "",
+      "qualifications": "Add academic qualifications here (Admin → Teachers).",
+      "experience": "Add teaching experience here.",
+      "specialization": "Add areas of specialization here, e.g. Nahw, Sarf, spoken Arabic."
+    },
+    {
+      "name": "Teacher Name",
+      "photo": "",
+      "qualifications": "Add academic qualifications here (Admin → Teachers).",
+      "experience": "Add teaching experience here.",
+      "specialization": "Add areas of specialization here, e.g. reading, translation, conversation."
+    }
+  ]
+}

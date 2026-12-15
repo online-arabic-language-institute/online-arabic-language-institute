@@ -1,0 +1,10 @@
+<article class="card course-card">
+  <p class="card-arabic" lang="ar" dir="rtl">{{ course.data.arabic_title }}</p>
+  <h3><a href="{{ course.url }}">{{ course.data.title }}</a></h3>
+  <p>{{ course.data.description }}</p>
+  <p class="card-meta"><span>{{ course.data.level }}</span></p>
+  <div class="card-actions">
+    <a class="btn btn-outline btn-small" href="{{ course.url }}">Course Details</a>
+    <a class="btn btn-primary btn-small" href="/admission/?course={{ course.data.title | urlencode }}">Enroll</a>
+  </div>
+</article>

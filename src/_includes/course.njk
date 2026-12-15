@@ -1,0 +1,39 @@
+---
+layout: base.njk
+---
+<section class="page-hero"><div class="container">
+  {% if arabic_title %}<p class="arabic-title" lang="ar" dir="rtl" style="color:var(--gold)">{{ arabic_title }}</p>{% endif %}
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ description }}</p>
+  <div class="btn-row">
+    <a class="btn btn-gold" href="/admission/?course={{ title | urlencode }}">Enroll in This Course</a>
+    <a class="btn btn-ghost-light" href="/courses/">All Courses</a>
+  </div>
+</div></section>
+
+<section class="section"><div class="container narrow">
+  <div class="course-facts">
+    <div class="fact"><small>Suitable Level</small><strong>{{ level }}</strong></div>
+    <div class="fact"><small>Course Fee</small><strong>{{ fee }}</strong></div>
+    <div class="fact"><small>Duration</small><strong>{{ duration }}</strong></div>
+    <div class="fact"><small>Format</small><strong>Private One-to-One Online</strong></div>
+  </div>
+
+  <h2>Learning Objectives</h2>
+  <ul class="tick-list">
+    {% for item in objectives %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+
+  <h2 style="margin-top:2.2rem">Topics Covered</h2>
+  <ul class="tick-list">
+    {% for item in topics %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+
+  {% if content %}<div class="prose" style="margin-top:2rem">{{ content | safe }}</div>{% endif %}
+
+  <div class="info-box">
+    <strong>Ready to begin?</strong> Apply in two minutes — your application is sent to us on WhatsApp, and we reply to discuss your goals and schedule.
+    <p style="margin:.9rem 0 0"><a class="btn btn-primary btn-small" href="/admission/?course={{ title | urlencode }}">Enroll Now</a></p>
+  </div>
+</div></section>
+{% include "cta.njk" %}

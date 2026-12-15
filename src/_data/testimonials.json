@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "name": "Student Name",
+      "country": "Country",
+      "photo": "",
+      "quote": "Your student's words will appear here. Add genuine student feedback in Admin → Testimonials."
+    },
+    {
+      "name": "Student Name",
+      "country": "Country",
+      "photo": "",
+      "quote": "Your student's words will appear here. Add genuine student feedback in Admin → Testimonials."
+    }
+  ]
+}

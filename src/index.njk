@@ -1,0 +1,139 @@
+---
+layout: base.njk
+title: ""
+description: "Personalized one-to-one online Arabic lessons for busy professionals. Learn Arabic privately, confidently and effectively, from basic to advanced."
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="hero-arabic" lang="ar" dir="rtl">مَعْهَدُ اللُّغَةِ الْعَرَبِيَّةِ عَبْرَ الْإِنْتَرْنِت</p>
+      <h1>{{ site.heroHeadline }}</h1>
+      <p class="lead">{{ site.heroSubtext }}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/courses/">Explore Our Courses</a>
+        <a class="btn btn-gold" href="/admission/">Start Learning</a>
+      </div>
+      <div class="hero-points">
+        <span>Private one-to-one lessons</span>
+        <span>Flexible scheduling</span>
+        <span>Basic to advanced</span>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="/assets/images/hero-online-arabic-lesson.webp" alt="An online Arabic teacher giving a private one-to-one lesson to a learner by video call" width="1200" height="1020">
+      <figcaption class="hero-badge"><strong>One-to-One Online</strong>Personal attention in every lesson</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section approach">
+  <div class="container">
+    <p class="eyebrow">Our Unique Learning Approach</p>
+    <h2>Private One-to-One Arabic Learning</h2>
+    <p class="lead" style="max-width:52rem">We believe every learner deserves individual attention. Our private online classes are designed especially for busy professionals and individuals who want to learn Arabic according to their own goals, learning levels, and available time.</p>
+    <div class="benefit-grid">
+      <div class="benefit"><div class="icon">✦</div><h3>Personalized Lessons</h3><p>Personalized one-to-one online lessons, planned only for you.</p></div>
+      <div class="benefit"><div class="icon">◷</div><h3>Flexible Schedules</h3><p>Flexible class schedules that fit your work and family life.</p></div>
+      <div class="benefit"><div class="icon">❋</div><h3>Individual Attention</h3><p>Individual attention and guidance in every single lesson.</p></div>
+      <div class="benefit"><div class="icon">➤</div><h3>Your Own Pace</h3><p>Learning at your own pace — never rushed, never held back.</p></div>
+      <div class="benefit"><div class="icon">◎</div><h3>Your Personal Goals</h3><p>Lessons tailored to your personal goals, level and interests.</p></div>
+      <div class="benefit"><div class="icon">⬢</div><h3>Every Level Welcome</h3><p>Suitable for beginners and advanced learners alike.</p></div>
+    </div>
+    <p class="slogan">One Student. One Teacher. One Personalized Learning Journey.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Our Courses</p>
+    <h2>Learn Arabic, Step by Step</h2>
+    <p class="lead" style="max-width:46rem">Structured private courses from your first Arabic letters to advanced grammar, speaking, reading and translation.</p>
+    <div class="card-grid">
+      {% for course in collections.courses %}
+        {% include "course-card.njk" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <p class="eyebrow">Learning System</p>
+    <h2>How Your Private Lessons Work</h2>
+    <div class="steps">
+      {% for step in pages.steps %}
+      <div class="step"><div class="step-num">{{ loop.index }}</div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div>
+      {% endfor %}
+    </div>
+    <p style="margin-top:2rem"><a class="btn btn-outline" href="/learning-system/">See the Full Learning System</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow">About Our Institute</p>
+      <h2>Simple, Practical, Effective Arabic</h2>
+      <p>{{ pages.aboutIntro }}</p>
+      <p><strong>Our Mission:</strong> {{ pages.mission }}</p>
+      <a class="btn btn-primary" href="/about/">About Us</a>
+    </div>
+    <div>
+      <p class="eyebrow">Why Choose Us</p>
+      <ul class="tick-list">
+        {% for reason in pages.whyChoose %}<li>{{ reason }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <p class="eyebrow">Our Teachers</p>
+    <h2>Learn With Dedicated Teachers</h2>
+    <div class="card-grid">
+      {% for teacher in teachers.items %}
+      <article class="card">
+        {% if teacher.photo %}<img class="avatar-img" src="{{ teacher.photo }}" alt="Photo of {{ teacher.name }}">{% else %}<div class="avatar" aria-hidden="true">ع</div>{% endif %}
+        <h3>{{ teacher.name }}</h3>
+        <p><strong>Qualifications:</strong> {{ teacher.qualifications }}</p>
+        <p><strong>Experience:</strong> {{ teacher.experience }}</p>
+        <p><strong>Specialization:</strong> {{ teacher.specialization }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Student Testimonials</p>
+    <h2>What Our Students Say</h2>
+    <div class="card-grid">
+      {% for item in testimonials.items %}
+      <article class="card">
+        <div class="quote-mark" aria-hidden="true">”</div>
+        <p>{{ item.quote }}</p>
+        <p class="card-meta"><strong>{{ item.name }}</strong>{% if item.country %} · {{ item.country }}{% endif %}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <p class="eyebrow">Arabic Learning Blog</p>
+    <h2>Stories, Vocabulary &amp; Grammar</h2>
+    <p class="lead">Free Arabic reading practice — short stories with English translation, vocabulary and quizzes.</p>
+    <div class="card-grid">
+      {% for post in collections.posts.slice(0, 3) %}
+        {% include "post-card.njk" %}
+      {% endfor %}
+    </div>
+    <p style="margin-top:2rem"><a class="btn btn-outline" href="/blog/">Visit the Blog</a></p>
+  </div>
+</section>
+
+{% include "faq.njk" %}
+{% include "cta.njk" %}

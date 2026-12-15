@@ -1,0 +1,57 @@
+---
+layout: base.njk
+title: "Admission"
+description: "Apply for private one-to-one online Arabic lessons. Complete the short form and send your application to us on WhatsApp."
+permalink: /admission/
+---
+<section class="page-hero"><div class="container">
+  <p class="hero-arabic" lang="ar" dir="rtl">التَّسْجِيلُ</p>
+  <h1>Admission &amp; Enrollment</h1>
+  <p class="lead">Tell us about yourself and your Arabic goals. We will reply personally to discuss your level, your course and a schedule that suits you.</p>
+</div></section>
+
+<section class="section"><div class="container narrow">
+  <div class="info-box">
+    <strong>Prefer a private consultation first?</strong>
+    <p style="margin:.5rem 0 0">You are welcome to request a private consultation before enrollment. Message us on WhatsApp, tell us your goals, and we will help you choose the right course and schedule — with no obligation.</p>
+    <p style="margin:.9rem 0 0"><a class="btn btn-gold btn-small" href="https://wa.me/{{ site.whatsappInternational }}?text={{ 'Assalamu alaikum! I would like a private consultation about Arabic lessons.' | urlencode }}" target="_blank" rel="noopener">Request a Consultation</a></p>
+  </div>
+
+  <form class="form-card" data-whatsapp-form data-whatsapp-number="{{ site.whatsappInternational }}" data-whatsapp-heading="New Admission Application — Online Arabic Language Institute">
+    <h2>Application Form</h2>
+    <div class="form-grid">
+      <div class="field"><label for="full-name">Full Name *</label>
+        <input id="full-name" data-label="Full Name" required autocomplete="name"></div>
+      <div class="field"><label for="whatsapp">WhatsApp Number *</label>
+        <input id="whatsapp" data-label="WhatsApp Number" required autocomplete="tel" placeholder="+880 ..."></div>
+      <div class="field"><label for="email">Email Address</label>
+        <input id="email" type="email" data-label="Email" autocomplete="email"></div>
+      <div class="field"><label for="country">Country</label>
+        <input id="country" data-label="Country" autocomplete="country-name"></div>
+      <div class="field"><label for="selected-course">Selected Course *</label>
+        <select id="selected-course" data-label="Selected Course" required>
+          <option value="">Choose a course…</option>
+          {% for course in collections.courses %}<option value="{{ course.data.title }}">{{ course.data.title }}</option>{% endfor %}
+          <option value="Not sure yet — please advise me">Not sure yet — please advise me</option>
+        </select></div>
+      <div class="field"><label for="level">Current Arabic Level</label>
+        <select id="level" data-label="Current Arabic Level">
+          <option value="">Choose your level…</option>
+          <option>Complete beginner</option>
+          <option>Can read Arabic letters</option>
+          <option>Basic</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select></div>
+      <div class="field full"><label for="goals">Learning Goals</label>
+        <textarea id="goals" data-label="Learning Goals" rows="3" placeholder="What do you want to achieve with Arabic?"></textarea></div>
+      <div class="field full"><label for="schedule">Preferred Class Schedule</label>
+        <input id="schedule" data-label="Preferred Class Schedule" placeholder="e.g. Weekday evenings, Bangladesh time"></div>
+      <div class="field full"><label for="message">Additional Message</label>
+        <textarea id="message" data-label="Additional Message" rows="3"></textarea></div>
+    </div>
+    <p class="form-note" style="margin-top:1.4rem"><strong>How this form works:</strong> when you press the button below, WhatsApp opens with your application already written. Simply press <em>send</em> in WhatsApp and it reaches us directly. Nothing is stored on this website.</p>
+    <p style="margin-top:1.4rem"><button class="btn btn-primary" type="submit">Submit Application via WhatsApp</button></p>
+  </form>
+</div></section>
+{% include "faq.njk" %}

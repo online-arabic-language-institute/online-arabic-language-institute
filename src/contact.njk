@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: "Contact Us"
+description: "Contact Online Arabic Language Institute on WhatsApp to ask about private one-to-one Arabic lessons, courses and schedules."
+permalink: /contact/
+---
+<section class="page-hero"><div class="container">
+  <p class="hero-arabic" lang="ar" dir="rtl">تَوَاصَلْ مَعَنَا</p>
+  <h1>Contact Us</h1>
+  <p class="lead">Questions about courses, levels or schedules? Message us — we reply personally.</p>
+</div></section>
+
+<section class="section"><div class="container two-col">
+  <div>
+    <h2>Ways to Reach Us</h2>
+    <div class="card" style="margin-bottom:1.2rem">
+      <h3>WhatsApp</h3>
+      <p>The fastest way to reach us: <strong>{{ site.whatsappDisplay }}</strong></p>
+      <p><a class="btn btn-gold btn-small" href="https://wa.me/{{ site.whatsappInternational }}" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+    </div>
+    <div class="card" style="margin-bottom:1.2rem">
+      <h3>Email</h3>
+      {% if site.email %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      {% else %}<p class="muted-note">Email address coming soon — please use WhatsApp for now.</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>Follow Us</h3>
+      {% if site.facebook %}<p><a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook Page</a></p>{% endif %}
+      {% if site.instagram %}<p><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></p>{% endif %}
+      {% if not site.facebook and not site.instagram %}<p class="muted-note">Our Facebook and Instagram links will appear here soon.</p>{% endif %}
+    </div>
+  </div>
+  <div>
+    <h2>Send a Message</h2>
+    <form class="form-card" data-whatsapp-form data-whatsapp-number="{{ site.whatsappInternational }}" data-whatsapp-heading="Message from the website — Online Arabic Language Institute">
+      <div class="form-grid">
+        <div class="field full"><label for="c-name">Your Name *</label>
+          <input id="c-name" data-label="Name" required autocomplete="name"></div>
+        <div class="field full"><label for="c-country">Country</label>
+          <input id="c-country" data-label="Country" autocomplete="country-name"></div>
+        <div class="field full"><label for="c-message">Your Message *</label>
+          <textarea id="c-message" data-label="Message" rows="5" required></textarea></div>
+      </div>
+      <p class="form-note" style="margin-top:1.2rem">Pressing send opens WhatsApp with your message ready — just press <em>send</em> there. Nothing is stored on this website.</p>
+      <p style="margin-top:1.2rem"><button class="btn btn-primary" type="submit">Send via WhatsApp</button></p>
+    </form>
+  </div>
+</div></section>
+{% include "faq.njk" %}
+{% include "cta.njk" %}

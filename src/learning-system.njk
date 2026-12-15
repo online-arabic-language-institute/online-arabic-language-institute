@@ -1,0 +1,31 @@
+---
+layout: base.njk
+title: "Learning System"
+description: "How private one-to-one Arabic lessons work at Online Arabic Language Institute — five simple steps with flexible scheduling for busy learners."
+permalink: /learning-system/
+---
+<section class="page-hero"><div class="container">
+  <p class="hero-arabic" lang="ar" dir="rtl">نِظَامُ التَّعَلُّمِ</p>
+  <h1>Our Learning System</h1>
+  <p class="lead">A simple, personal path from your first message to confident Arabic — designed around busy lives and flexible schedules.</p>
+</div></section>
+<section class="section"><div class="container">
+  <div class="steps">
+    {% for step in pages.steps %}
+    <div class="step"><div class="step-num">{{ loop.index }}</div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div>
+    {% endfor %}
+  </div>
+  <div class="two-col" style="margin-top:3rem">
+    <div>
+      <h2>Flexible Scheduling for Busy Learners</h2>
+      <p>Your lessons are arranged at times that suit your work, studies and family. If your routine changes, talk to us — your private schedule can change with you.</p>
+    </div>
+    <div>
+      <h2>Personal Attention, Every Lesson</h2>
+      <p>Because you learn one-to-one, every minute is focused on your questions, your pronunciation, your reading and your goals. You progress at your own pace, with guidance at each step.</p>
+    </div>
+  </div>
+  <p style="margin-top:2rem"><a class="btn btn-primary" href="/admission/">Start Learning</a></p>
+</div></section>
+{% include "faq.njk" %}
+{% include "cta.njk" %}

@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: "Our Courses"
+description: "Private one-to-one Arabic courses: basic to advanced, Nahw and Sarf grammar, spoken Arabic, reading and comprehension, translation and practical exercises."
+permalink: /courses/
+---
+<section class="page-hero"><div class="container">
+  <p class="hero-arabic" lang="ar" dir="rtl">دَوْرَاتُنَا</p>
+  <h1>Our Courses</h1>
+  <p class="lead">Every course is taught privately, one-to-one, at your pace and on your schedule. Choose a course to see its objectives and topics.</p>
+</div></section>
+<section class="section"><div class="container">
+  <div class="card-grid">
+    {% for course in collections.courses %}
+      {% include "course-card.njk" %}
+    {% endfor %}
+  </div>
+  <div class="info-box" style="margin-top:2.5rem">
+    <strong>Not sure which course fits you?</strong> Message us on WhatsApp and we will discuss your level and goals before you enroll.
+    <p style="margin:.8rem 0 0"><a class="btn btn-gold btn-small" href="https://wa.me/{{ site.whatsappInternational }}" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+  </div>
+</div></section>
+{% include "cta.njk" %}
