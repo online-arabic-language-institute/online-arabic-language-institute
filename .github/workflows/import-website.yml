@@ -1,0 +1,18 @@
+name: Import website files
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack website
+        run: |
+          curl -L "https://muse.ai/files/1403954652811876/1773261757075047/0v2ih5hyxqykshugdq7syxtl/online-arabic-language-institute-website.zip" -o /tmp/site.zip
+          unzip -o /tmp/site.zip -d .
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Add website files" || echo "Nothing to commit"
+          git push
